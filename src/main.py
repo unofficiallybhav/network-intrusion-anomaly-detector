@@ -33,14 +33,11 @@ def main():
     X_test = X_test_unsup[X_train.columns]
 
     X_train,X_test,_=apply_pca(X_train,X_test,n_components=25)
+    X_train= resample(X_train, n_samples=10000, random_state=42)
 
     iso_model , iso_params , iso_auc = run_isolation_forest(X_train, X_test, y_test_unsup)
 
-    X_train_small = resample(X_train, n_samples=10000, random_state=42)
-    ocsvm_model , ocsvm_params , ocsvm_auc = run_one_class_svm(X_train_small, X_test, y_test_unsup)
-
-    # print("\n[4] Model Explainability (SHAP)...")
-    # explain_with_shap(rf_model, X_test)
+    ocsvm_model , ocsvm_params , ocsvm_auc = run_one_class_svm(X_train, X_test, y_test_unsup)
 
     
 if __name__ == "__main__":
