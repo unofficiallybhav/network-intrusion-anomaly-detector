@@ -26,7 +26,7 @@ def explain_with_shap(model, X_test, model_name="model", output_dir="../outputs/
         explainer = shap.LinearExplainer(model, X_test)
         shap_values = explainer.shap_values(X_test)
 
-    # 1 SHAP Summary Plot (Feature Importance)
+    # SHAP Summary Plot (Feature Importance)
     plt.title(f"SHAP Summary — {model_name}")
     shap.summary_plot(shap_values, X_test, show=False)
     plt.tight_layout()
